@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projetos — Robson Louro Legramante</title>
+<meta name="description" content="Projetos pessoais com agentes de IA: um escritório de agentes, bots de atendimento e apps de Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12161d;
+    --ink-soft:#454e5c;
+    --paper:#f5f6f8;
+    --paper-raised:#ffffff;
+    --line:#dde1e7;
+    --petrol:#26495c;
+    --petrol-deep:#173340;
+    --terminal:#4fbd82;
+    --terminal-dim:#2f6f4c;
+
+    --display:'Fraunces', serif;
+    --body:'Inter', system-ui, sans-serif;
+    --mono:'JetBrains Mono', 'Courier New', monospace;
+
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--terminal); color:var(--petrol-deep);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,246,248,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-name{
+    font-family:var(--mono); font-size:14px; font-weight:600;
+    color:var(--petrol-deep); letter-spacing:0.02em;
+  }
+  .nav-links{display:flex; gap:24px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-size:14px; text-decoration:none; color:var(--ink-soft);
+    font-weight:500; transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--petrol);}
+  .nav-links a:focus-visible, a:focus-visible{
+    outline:2px solid var(--petrol); outline-offset:3px; border-radius:2px;
+  }
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{padding:76px 0 56px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--terminal-dim);
+    letter-spacing:0.04em; margin:0 0 18px;
+  }
+  .eyebrow::before{content:"$ "; color:var(--terminal-dim);}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(2.3rem, 5vw, 3.4rem);
+    line-height:1.05; margin:0 0 14px; color:var(--petrol-deep);
+    letter-spacing:-0.01em;
+  }
+  .headline{
+    font-size:19px; color:var(--ink-soft); max-width:560px; margin:0 0 34px;
+    font-weight:400;
+  }
+
+  .terminal{
+    background:var(--petrol-deep);
+    border-radius:10px;
+    padding:20px 24px;
+    font-family:var(--mono);
+    font-size:14.5px;
+    color:#d9e6df;
+    box-shadow:0 18px 40px -18px rgba(23,51,64,0.55);
+    max-width:640px;
+    overflow-x:auto;
+  }
+  .terminal .dots{display:flex; gap:6px; margin-bottom:14px;}
+  .terminal .dots span{width:9px; height:9px; border-radius:50%; background:#3a5765; display:inline-block;}
+  .terminal .prompt{color:var(--terminal);}
+  .terminal .line{white-space:pre;}
+  .terminal .cursor{
+    display:inline-block; width:8px; height:15px; background:var(--terminal);
+    margin-left:2px; vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:32px;}
+  .cta{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px; border-radius:7px;
+    font-size:14px; font-weight:600; text-decoration:none;
+    border:1px solid var(--line); background:var(--paper-raised);
+    color:var(--petrol-deep); transition:all .15s ease;
+  }
+  .cta:hover{border-color:var(--petrol); transform:translateY(-1px);}
+  .cta.primary{background:var(--petrol-deep); color:#fff; border-color:var(--petrol-deep);}
+  .cta.primary:hover{background:var(--petrol);}
+
+  /* SECTIONS */
+  section{padding:52px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .section-label{
+    font-family:var(--mono); font-size:12.5px; color:var(--petrol);
+    letter-spacing:0.08em; text-transform:uppercase; margin:0 0 6px;
+  }
+  h2{
+    font-family:var(--display); font-size:1.7rem; font-weight:600;
+    color:var(--petrol-deep); margin:0 0 24px;
+  }
+  .lead{font-size:17px; color:var(--ink-soft); max-width:680px;}
+
+  /* SKILLS */
+  .skill-groups{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:22px; margin-top:8px;}
+  .skill-group h3{
+    font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);
+    text-transform:uppercase; letter-spacing:0.06em; margin:0 0 10px; font-weight:600;
+  }
+  .tag-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:13px; padding:5px 10px;
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:5px;
+    color:var(--ink);
+  }
+
+  /* PROJECTS */
+  .project-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px; margin-top:8px;}
+  .project-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:12px;
+    padding:26px; display:flex; flex-direction:column; gap:12px;
+  }
+  .project-card .project-title{
+    font-family:var(--display); font-size:1.15rem; font-weight:600; color:var(--petrol-deep);
+  }
+  .project-card .project-desc{font-size:14.5px; color:var(--ink-soft); flex-grow:1;}
+  .project-card .project-link{
+    font-family:var(--mono); font-size:13px; font-weight:600; color:var(--petrol);
+    text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  .project-card .project-link:hover{text-decoration:underline;}
+  .project-card .project-link::before{content:"↗";}
+
+  /* AI CALLOUT */
+  .ai-section{
+    background:var(--petrol-deep); color:#e9eef0; border-radius:14px;
+    padding:40px 36px; margin:52px 0;
+  }
+  .ai-section .section-label{color:var(--terminal);}
+  .ai-section h2{color:#fff;}
+  .ai-section .lead{color:#c7d3d6;}
+  .ai-list{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:14px;}
+  .ai-list li{
+    padding-left:22px; position:relative; font-size:15px; color:#d9e3e5;
+  }
+  .ai-list li::before{
+    content:"›"; position:absolute; left:0; color:var(--terminal); font-family:var(--mono); font-weight:600;
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline{position:relative; margin-top:8px;}
+  .timeline::before{
+    content:""; position:absolute; left:7px; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .job{position:relative; padding:0 0 40px 34px;}
+  .job:last-child{padding-bottom:4px;}
+  .job::before{
+    content:""; position:absolute; left:0; top:5px; width:15px; height:15px;
+    border-radius:50%; background:var(--paper); border:2px solid var(--petrol);
+  }
+  .job.current::before{background:var(--terminal); border-color:var(--terminal-dim);}
+  .job-meta{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:4px;
+  }
+  .job-role{font-family:var(--display); font-size:1.2rem; font-weight:600; color:var(--petrol-deep);}
+  .job-dates{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);}
+  .job-company{font-size:14.5px; color:var(--ink-soft); font-weight:600; margin-bottom:10px;}
+  .job-context{font-size:14.5px; color:var(--ink-soft); margin-bottom:12px; max-width:640px;}
+  .job-bullets{margin:0; padding-left:18px; display:grid; gap:6px;}
+  .job-bullets li{font-size:14.5px; color:var(--ink); max-width:660px;}
+
+  /* FOOTER */
+  footer{padding:48px 0 60px;}
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;
+  }
+  .footer-links{display:flex; gap:20px; flex-wrap:wrap;}
+  .footer-links a{font-size:14px; text-decoration:none; color:var(--petrol-deep); font-weight:600;}
+  .footer-links a:hover{text-decoration:underline;}
+  .footer-note{font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+  /* PÁGINA DE PROJETOS */
+  .hero{padding:64px 0 40px;}
+  .hero h1{font-family:var(--display); font-weight:600; font-size:clamp(2.1rem, 5vw, 3rem); color:var(--petrol-deep); margin:0 0 14px; line-height:1.1;}
+  .hero p{font-size:18px; color:var(--ink-soft); max-width:640px; margin:0;}
+  .back{font-family:var(--mono); font-size:13px; color:var(--petrol); text-decoration:none; font-weight:600;}
+  .back:hover{text-decoration:underline;}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:14px; margin-top:26px;}
+  .stat{border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:14px 16px;}
+  .stat b{display:block; font-family:var(--display); font-size:1.7rem; color:#fff; font-weight:600;}
+  .stat span{font-size:13.5px; color:#c7d3d6;}
+  .flow{font-family:var(--mono); font-size:13px; line-height:1.7; background:rgba(0,0,0,0.22); color:#d9e3e5;
+        border-radius:10px; padding:18px 20px; margin:24px 0 0; overflow-x:auto; white-space:pre;}
+  .flow em{color:var(--terminal); font-style:normal;}
+  h3.group{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); text-transform:uppercase;
+           letter-spacing:0.06em; margin:34px 0 12px; font-weight:600;}
+  .agent-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px;}
+  .agent{background:var(--paper-raised); border:1px solid var(--line); border-radius:10px; padding:18px 20px;}
+  .agent b{display:block; font-family:var(--display); font-size:1.05rem; color:var(--petrol-deep); font-weight:600; margin-bottom:6px;}
+  .agent p{margin:0; font-size:14px; color:var(--ink-soft);}
+  .principles{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(260px,1fr));}
+  .principles li{background:var(--paper-raised); border:1px solid var(--line); border-left:3px solid var(--terminal); border-radius:8px; padding:16px 18px; font-size:14.5px; color:var(--ink-soft);}
+  .principles li b{color:var(--ink); display:block; margin-bottom:4px;}
+  @media (max-width:640px){ .wrap{padding:0 16px;} .nav-inner{padding:14px 16px;} .ai-section{padding:30px 20px;} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="index.html" style="text-decoration:none;">robson.legramante</a>
+    <ul class="nav-links">
+      <li><a href="#escritorio">Escritório de IA</a></li>
+      <li><a href="#bots">Bots</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#como">Como eu trabalho</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <a class="back" href="index.html">← voltar ao currículo</a>
+    <p class="section-label" style="margin-top:28px;">Projetos pessoais</p>
+    <h1>Agentes de IA que trabalham de verdade</h1>
+    <p>Meu laboratório fora do trabalho: um escritório inteiro de agentes, bots de atendimento e apps de Android, todos em uso no dia a dia, do código ao deploy.</p>
+  </section>
+
+  <div class="wrap" id="escritorio">
+    <div class="ai-section" style="margin-top:0;">
+      <p class="section-label">Projeto principal</p>
+      <h2>Escritório de IA</h2>
+      <p class="lead">Um escritório desenhado em pixel art em que cada funcionário é um agente de IA. Eu converso só com o CEO, por Telegram, WhatsApp ou voz. Ele entende o pedido, delega para o agente certo e me devolve o resultado. No mapa dá para ver quem está trabalhando, pausar qualquer um e acompanhar o que cada agente fez.</p>
+      <div class="stats">
+        <div class="stat"><b>16</b><span>agentes com ficha de cargo</span></div>
+        <div class="stat"><b>200+</b><span>testes automatizados</span></div>
+        <div class="stat"><b>36</b><span>capítulos de documentação</span></div>
+        <div class="stat"><b>24/7</b><span>no ar, na nuvem</span></div>
+      </div>
+<div class="flow">Eu ──mensagem ou voz──▶ <em>CEO</em> ──escolhe a ação──▶ agente certo
+                                   │
+       ◀── resposta consolidada ───┘   ações sensíveis pedem a minha aprovação antes</div>
+      <ul class="ai-list">
+        <li>O CEO usa um LLM com um catálogo de ações: cada agente registra o que sabe fazer e o modelo escolhe, com a resposta em JSON validado pelo código.</li>
+        <li>Nada de importante sai sem aprovação: publicar, enviar proposta, mexer na agenda. O agente prepara e eu confirmo com um toque.</li>
+        <li>Um agente CTO vigia os outros: erro repetido, agente travado, produto fora do ar e o orçamento do mês.</li>
+        <li>Teto de gasto em tudo que é cobrado, e avisos pelo canal mais barato disponível naquele momento.</li>
+      </ul>
+      <div class="tag-list" style="margin-top:24px;">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">WebSocket</span><span class="tag">Phaser</span><span class="tag">OpenAI</span><span class="tag">Google APIs</span><span class="tag">Telegram</span><span class="tag">WhatsApp Cloud API</span><span class="tag">Docker</span><span class="tag">Railway</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap" style="padding-top:0;">
+    <p class="section-label">A equipe</p>
+    <h2>Os agentes do escritório</h2>
+
+    <h3 class="group">Rotina e casa</h3>
+    <div class="agent-grid">
+      <div class="agent"><b>CEO</b><p>A ponte entre mim e o escritório. Entende o pedido, delega, lê PDFs e consolida as respostas.</p></div>
+      <div class="agent"><b>Secretária</b><p>Lê o Gmail, organiza por assunto, cuida da agenda e lembra dos compromissos. Confirma antes de agir.</p></div>
+      <div class="agent"><b>Financeiro</b><p>Contas a pagar pelo e-mail, baixa de pagamentos, assinaturas recorrentes e gastos fora do padrão.</p></div>
+      <div class="agent"><b>Família</b><p>Lê os recados da escola, separa o que é rotina do que é urgente e avisa quem precisa saber.</p></div>
+      <div class="agent"><b>Compras</b><p>Lista do mercado e da casa, compartilhada com a família, com sugestões do que costuma faltar.</p></div>
+      <div class="agent"><b>Personal</b><p>Lê os treinos do Strava, comenta cada um, acompanha o peso e monta o plano da semana na agenda.</p></div>
+      <div class="agent"><b>Trânsito</b><p>Câmeras da cidade e situação da serra antes de sair de casa, com as fotos no chat.</p></div>
+      <div class="agent"><b>Diversão</b><p>Encontra o jogo, lista as conquistas em aberto e avisa as que podem ser perdidas.</p></div>
+    </div>
+
+    <h3 class="group">Carreira</h3>
+    <div class="agent-grid">
+      <div class="agent"><b>Busca de vagas</b><p>Radar diário em fontes públicas: filtra pelo meu perfil, dá nota de 0 a 10 com o motivo e manda a lista para uma planilha. Nunca se candidata por mim.</p></div>
+      <div class="agent"><b>Marketing pessoal</b><p>Escreve os posts do LinkedIn a partir de histórias reais, eu escolho a versão e ele publica no horário combinado.</p></div>
+    </div>
+
+    <h3 class="group">Negócio</h3>
+    <div class="agent-grid">
+      <div class="agent"><b>Prospecção</b><p>Encontra empresas pelo Google Places, lê o site, dá nota e escreve a primeira mensagem para eu aprovar.</p></div>
+      <div class="agent"><b>Consultor</b><p>Assume quem respondeu, sugere a resposta, leva o contato às demos e monta a proposta com aprovação.</p></div>
+      <div class="agent"><b>Marketing comercial</b><p>Desenha as imagens por código, escreve as legendas e publica no Instagram. Comentários viram contatos.</p></div>
+      <div class="agent"><b>CTO</b><p>Saúde de tudo: erros, agentes travados, produtos fora do ar e o gasto do mês, com sugestão de pausa.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="bots">
+    <p class="section-label">Atendimento</p>
+    <h2>Bots para pequenos negócios</h2>
+    <p class="lead">Agentes de atendimento prontos para demonstração, cada um com o próprio bot, banco e servidor. O escritório os acompanha no mapa como produtos.</p>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-title">Agente de Agendamento</div>
+        <p class="project-desc">Atende uma barbearia: entende o serviço e o dia em linguagem natural, calcula os horários livres e marca, remarca ou cancela no Google Calendar.</p>
+        <div class="tag-list"><span class="tag">Python</span><span class="tag">LLM + ferramentas</span><span class="tag">Google Calendar</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Agente de Vendas</div>
+        <p class="project-desc">Monta o pedido de uma pizzaria conversando. Os preços e o total são calculados pelo código, nunca pelo modelo, e o pedido só é gravado depois da confirmação do cliente.</p>
+        <div class="tag-list"><span class="tag">Python</span><span class="tag">Supabase</span><span class="tag">Telegram</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Vitrine no Instagram</div>
+        <p class="project-desc">Uma conta do Instagram que apresenta os dois agentes e deixa qualquer pessoa testar cada um no próprio Direct, com a opção de falar com um humano.</p>
+        <div class="tag-list"><span class="tag">Instagram API</span><span class="tag">Webhooks</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Assistente Pessoal</div>
+        <p class="project-desc">O projeto que começou tudo: tarefas, gastos e lembretes em linguagem natural pelo Telegram e pelo WhatsApp, com rotinas agendadas.</p>
+        <div class="tag-list"><span class="tag">Python</span><span class="tag">SQLAlchemy</span><span class="tag">LLM</span></div>
+        <div class="tag-list" style="margin-top:2px;">
+          <a class="project-link" href="https://t.me/meu_theo_bot" target="_blank" rel="noopener">Telegram — AssisTheo</a>
+          <a class="project-link" href="https://wa.me/5513982036615" target="_blank" rel="noopener">WhatsApp — CecilIA</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="apps">
+    <p class="section-label">Apps e web</p>
+    <h2>Fora do chat</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-title">CEO por voz</div>
+        <p class="project-desc">App de Android para falar com o escritório só por voz: toca, fala e ouve a resposta. Pode substituir o assistente padrão do celular.</p>
+        <div class="tag-list"><span class="tag">Kotlin</span><span class="tag">Speech-to-text</span><span class="tag">GitHub Actions</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Alfabetiza</div>
+        <p class="project-desc">Jogo de alfabetização infantil: aparece um desenho, a voz diz a palavra e a criança monta letra por letra, em quatro níveis. Funciona sem internet.</p>
+        <div class="tag-list"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Voz sintética</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Só Contatos</div>
+        <p class="project-desc">Um botão só: ligações de fora da agenda são bloqueadas, mas quem insiste em menos de cinco minutos consegue tocar.</p>
+        <div class="tag-list"><span class="tag">Kotlin</span><span class="tag">Android</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-title">Fale com o Papai Noel</div>
+        <p class="project-desc">A criança escreve uma cartinha e recebe um áudio com a resposta do Papai Noel. Pagamento por Pix, estorno automático se algo falhar, tudo no plano gratuito da nuvem.</p>
+        <div class="tag-list"><span class="tag">Cloudflare</span><span class="tag">LLM</span><span class="tag">Text-to-speech</span><span class="tag">Pix</span></div>
+        <a class="project-link" href="https://noel.robsonlouro.com.br" target="_blank" rel="noopener">noel.robsonlouro.com.br</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="como">
+    <p class="section-label">Método</p>
+    <h2>Como eu trabalho</h2>
+    <ul class="principles">
+      <li><b>IA como par de programação</b>Construo com um agente de código ao lado: eu decido o que fazer e reviso, ele implementa e testa.</li>
+      <li><b>Documentado como livro</b>Cada etapa vira um capítulo, com um diário de decisões e o porquê de cada uma.</li>
+      <li><b>Humano no controle</b>Os agentes preparam, eu aprovo. Nada é publicado, enviado ou pago sem confirmação.</li>
+      <li><b>Privacidade por padrão</b>Dados pessoais ficam fora do código, e cada integração pede só a permissão mínima.</li>
+      <li><b>Custo sob controle</b>Teto de gasto por serviço, alertas antes do limite e preferência por planos gratuitos.</li>
+      <li><b>Testado de verdade</b>Testes automatizados em cada agente e deploy só com os testes passando.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="footer-inner">
+    <div>
+      <p class="section-label" style="margin-bottom:10px;">Contato</p>
+      <div class="footer-links">
+        <a href="mailto:robson@robsonlouro.com.br">robson@robsonlouro.com.br</a>
+        <a href="https://linkedin.com/in/robsonlouro" target="_blank" rel="noopener">linkedin.com/in/robsonlouro</a>
+        <a href="https://github.com/robsonlouro" target="_blank" rel="noopener">github.com/robsonlouro</a>
+      </div>
+    </div>
+    <a class="back" href="index.html">← voltar ao currículo</a>
+  </div>
+</footer>
+
+</body>
+</html>
